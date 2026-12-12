@@ -12,8 +12,7 @@
  */
 require_once 'includes/navigation.php'; // sets $nav
 require_once 'routes/router.php';       // sets $content
-echo password_hash("Password", PASSWORD_DEFAULT);
-exit;
+
 ?>
 
 <!DOCTYPE html>
