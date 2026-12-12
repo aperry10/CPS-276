@@ -30,10 +30,9 @@ if ($page === "welcome") {
     require_once "views/welcome.php";
     $content = init();
 
-else if ($page === "listContacts") {
+} else if ($page === "listContacts") {
     require_once "views/listContactsView.php";
     $content = init();
-}
 
 } else if ($page === "addContact") {
     require_once "views/addContactView.php";
