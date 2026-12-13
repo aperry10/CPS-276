@@ -95,7 +95,7 @@ if (count($errors) > 0) {
 }
 
 $pdo = new PdoMethods();
-$sql = "UPDATE contactMod SET firstName = :fname, lastName = :lname, address = :address, state = :state, zip = :zip, phone = :phone, email = :email WHERE id = :id";
+$sql = "UPDATE contacts SET firstName = :fname, lastName = :lname, address = :address, state = :state, zip = :zip, phone = :phone, email = :email WHERE id = :id";
 $bindings = [
     [':fname', $values['first_name'], 'str'],
     [':lname', $values['last_name'], 'str'],
