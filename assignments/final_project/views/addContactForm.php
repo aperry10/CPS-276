@@ -36,6 +36,11 @@ function init() {
       <input type="text" class="form-control" id="address" name="address" value="123 Main St">
       <div id="error_address" class="text-danger"></div>
     </div>
+    <div class="mb-3">
+  <label for="city" class="form-label">*City</label>
+  <input type="text" class="form-control" id="city" name="city">
+  <div id="error_city" class="text-danger"></div>
+</div>
     <div class="row">
       <div class="col-md-3 mb-3">
         <label for="state" class="form-label">*State</label>
