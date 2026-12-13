@@ -72,9 +72,11 @@ if ($values['address'] === '' || !$validator->checkFormat($values['address'], 'a
 if ($values['city'] === '' || !$validator->checkFormat($values['city'], 'city', 'You must enter a valid city.')) {
     $errors['city'] = 'You must enter a valid city.';
 }
-if ($values['state'] === '' || $values['state'] === '0') {
-    $errors['state'] = 'You must select a state.';
+if ($values['state'] === '' || $values['state'] === '0' ||
+    !$validator->checkFormat($values['state'], 'state')) {
+    $errors['state'] = 'You must select a valid state.';
 }
+
 if ($values['zip_code'] === '' || !$validator->checkFormat($values['zip_code'], 'zip', 'You must enter a valid zip code.')) {
     $errors['zip_code'] = 'You must enter a valid zip code.';
 }
@@ -95,8 +97,7 @@ if (count($errors) > 0) {
 }
 
 $pdo = new PdoMethods();
-$sql = "UPDATE contacts SET firstName = :fname, lastName = :lname, address = :address, state = :state, zip = :zip, phone = :phone, email = :email WHERE id = :id";
-$bindings = [
+$sql = "UPDATE contacts SET fname = :fname, lname = :lname, address = :address, city = :city, state = :state, zip = :zip, phone = :phone, email = :email WHERE id = :id";
     [':fname', $values['first_name'], 'str'],
     [':lname', $values['last_name'], 'str'],
     [':address', $values['address'], 'str'],

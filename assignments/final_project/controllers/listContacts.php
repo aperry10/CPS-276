@@ -34,8 +34,8 @@ $contacts = [];
 foreach ($rows as $row) {
     $contacts[] = [
         'id' => (int)$row['id'],
-        'first_name' => $row['firstName'],
-        'last_name' => $row['lastName'],
+        'first_name' => $row['fname'],
+        'last_name' => $row['lname'],
         'address' => $row['address'],
         'city' => $row['city'],
         'state' => $row['state'],
