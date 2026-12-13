@@ -100,7 +100,8 @@ if (count($errors) > 0) {
 
 // Validation passed. Now talk to MySQL through the Chapter 9 PdoMethods class.
 $pdo = new PdoMethods();
-$sql = "INSERT INTO contacts (firstName, lastName, address,city, state, zip, phone, email) VALUES (:fname, :lname, :address, :city, :state, :zip, :phone, :email)";
+$sql = "INSERT INTO contacts
+(fname, lname, address, city, state, zip, phone, email)VALUES(:fname, :lname, :address, :city, :state, :zip, :phone, :email)";
 // Each binding is [placeholder, value, type]. User text never concatenates into the SQL string.
 $bindings = [
     [':fname', $values['first_name'], 'str'],
@@ -130,8 +131,8 @@ if (is_array($newest) && count($newest) > 0) {
     // Map database column names (firstName) to the JSON contract keys (first_name).
     $contact = [
         'id' => (int)$row['id'],
-        'first_name' => $row['firstName'],
-        'last_name' => $row['lastName'],
+        'first_name' => $row['fname'],
+        'last_name' => $row['lname'],
         'address' => $row['address'],
         'city' => $row['city'],
         'state' => $row['state'],
