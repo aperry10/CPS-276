@@ -20,7 +20,12 @@ if ($page === "login") {
 }
 
 // All other pages require a logged-in user
-if (!isset($_SESSION["email"]) || !isset($_SESSION["status"])) {
+if (
+    !isset($_SESSION["loggedin"]) ||
+    $_SESSION["loggedin"] !== true ||
+    !isset($_SESSION["email"]) ||
+    !isset($_SESSION["status"])
+) {
     header("Location: " . $path);
     exit;
 }

@@ -5,7 +5,7 @@
  * Chapter 13 taught Fetch calling a PHP file. This is that same idea:
  * JavaScript sends JSON, this file validates, inserts, and returns JSON.
  *
- * Table: contactMod. JSON keys (first_name, zip_code) map to columns
+ * Table: contacts. JSON keys (first_name, zip_code) map to columns
  * (firstName, zip). User text is bound, never concatenated into SQL.
  *
  * Flow:
@@ -98,7 +98,7 @@ if (count($errors) > 0) {
 
 // Validation passed. Now talk to MySQL through the Chapter 9 PdoMethods class.
 $pdo = new PdoMethods();
-$sql = "INSERT INTO contacts (firstName, lastName, address, state, zip, phone, email) VALUES (:fname, :lname, :address, :state, :zip, :phone, :email)";
+$sql = "INSERT INTO contacts (firstName, lastName, address,city, state, zip, phone, email) VALUES (:fname, :lname, :address, :city, :state, :zip, :phone, :email)";
 // Each binding is [placeholder, value, type]. User text never concatenates into the SQL string.
 $bindings = [
     [':fname', $values['first_name'], 'str'],
