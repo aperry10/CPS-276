@@ -35,7 +35,7 @@ if ($page === "welcome") {
     $content = init();
 
 } else if ($page === "addContact") {
-    require_once "views/addContactView.php";
+    require_once "views/addContactForm.php";
     $content = init();
 
 } else if ($page === "updateDeleteContacts") {
