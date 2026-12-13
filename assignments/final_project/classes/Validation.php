@@ -22,6 +22,8 @@ class Validation {
             'name' => '/^[a-z\'\s-]{1,50}$/i',          // letters, space, hyphen, apostrophe
             'phone' => '/^\d{3}\.\d{3}\.\d{4}$/',         // 123.456.7890
             'address' => '/^[a-zA-Z0-9\s,.\'-]{1,100}$/',
+            'state' => '/^[a-zA-Z]{2}$/',
+            'city' => '/^[a-zA-Z\s\'-]{1,50}$/',
             'zip' => '/^\d{5}(-\d{4})?$/',                // 12345 or 12345-6789
             'email' => '/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/',
             'none' => '/.*/'                              // anything (rarely used here)

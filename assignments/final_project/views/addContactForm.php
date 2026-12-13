@@ -3,7 +3,7 @@
  * addContactView.php — HTML for the Add Contact screen only
  *
  * The router calls init() and index.php echoes the returned string.
- * This view does not talk to the database. contacts.js submits with Fetch
+ * This view does not talk to the database. addContact.js submits with Fetch
  * to controllers/addContact.php.
  *
  * Field ids (first_name, zip_code, ...) must match getFormData() and #error_first_name.

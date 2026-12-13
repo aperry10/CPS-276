@@ -15,7 +15,7 @@
  * If a query fails, this class may echo the PDO message, which can break JSON.
  * Check the Network tab if Fetch cannot parse the response.
  */
-require_once "Db_conn.php";
+require_once __DIR__ . "/Db_conn.php";
 class PdoMethods extends DatabaseConn {
 
 	

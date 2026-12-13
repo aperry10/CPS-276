@@ -73,9 +73,11 @@ if ($values['city'] === '' || !$validator->checkFormat($values['city'], 'city', 
     $errors['city'] = 'You must enter a valid city.';
 }
 // "0" is the "Please Select a State" option in the HTML <select>.
-if ($values['state'] === '' || $values['state'] === '0') {
-    $errors['state'] = 'You must select a state.';
+if ($values['state'] === '' || $values['state'] === '0' ||
+    !$validator->checkFormat($values['state'], 'state')) {
+    $errors['state'] = 'You must select a valid state.';
 }
+
 if ($values['zip_code'] === '' || !$validator->checkFormat($values['zip_code'], 'zip', 'You must enter a valid zip code.')) {
     $errors['zip_code'] = 'You must enter a valid zip code.';
 }
