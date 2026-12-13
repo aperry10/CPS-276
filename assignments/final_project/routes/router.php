@@ -60,7 +60,7 @@ if ($page === "welcome") {
         exit;
     }
 
-    require_once "views/deleteAdminstable.php";
+    require_once "views/deleteAdminsTable.php";
     $content = init();
 
 } else {
