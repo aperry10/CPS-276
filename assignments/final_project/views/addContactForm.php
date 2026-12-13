@@ -75,7 +75,7 @@ function init() {
   </form>
 </div>
 <!-- Load JS last so #contactForm already exists when the script runs. -->
-<script src="js/contacts.js"></script>
+<script src="js/addContact.js"></script>
 HTML;
 }
 ?>

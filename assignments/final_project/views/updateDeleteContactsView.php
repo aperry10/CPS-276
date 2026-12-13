@@ -23,7 +23,7 @@ function init() {
           <th>First Name</th>
           <th>Last Name</th>
           <th>Address</th>
-          <th>city</th>
+          <th>City</th>
           <th>State</th>
           <th>Zip</th>
           <th>Phone</th>
@@ -38,7 +38,7 @@ function init() {
     </table>
   </div>
 </div>
-<script src="js/contacts.js"></script>
+<script src="js/updateDeleteContacts.js"></script>
 HTML;
 }
 ?>

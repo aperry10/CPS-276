@@ -34,7 +34,7 @@ function init() {
   </div>
 </div>
 <!-- Same contacts.js as Add and Update/Delete. Missing #contactForm is fine. -->
-<script src="js/contacts.js"></script>
+<script src="js/updateDeleteContacts.js"></script>
 HTML;
 }
 ?>
