@@ -49,6 +49,7 @@ $values = [
     'first_name' => trim($data['first_name'] ?? ''),
     'last_name' => trim($data['last_name'] ?? ''),
     'address' => trim($data['address'] ?? ''),
+    'city' => trim($data['city'] ?? ''),
     'state' => trim($data['state'] ?? ''),
     'zip_code' => trim($data['zip_code'] ?? ''),
     'phone' => trim($data['phone'] ?? ''),
@@ -67,6 +68,9 @@ if ($values['last_name'] === '' || !$validator->checkFormat($values['last_name']
 }
 if ($values['address'] === '' || !$validator->checkFormat($values['address'], 'address', 'You must enter a valid address.')) {
     $errors['address'] = 'You must enter a valid address.';
+}
+if ($values['city'] === '' || !$validator->checkFormat($values['city'], 'city', 'You must enter a valid city.')) {
+    $errors['city'] = 'You must enter a valid city.';
 }
 if ($values['state'] === '' || $values['state'] === '0') {
     $errors['state'] = 'You must select a state.';
@@ -96,6 +100,7 @@ $bindings = [
     [':fname', $values['first_name'], 'str'],
     [':lname', $values['last_name'], 'str'],
     [':address', $values['address'], 'str'],
+    [':city', $values['city'], 'str'],
     [':state', $values['state'], 'str'],
     [':zip', $values['zip_code'], 'str'],
     [':phone', $values['phone'], 'str'],
@@ -120,6 +125,7 @@ echo json_encode([
         'first_name' => $values['first_name'],
         'last_name' => $values['last_name'],
         'address' => $values['address'],
+        'city' => $values['city'],
         'state' => $values['state'],
         'zip_code' => $values['zip_code'],
         'phone' => $values['phone'],

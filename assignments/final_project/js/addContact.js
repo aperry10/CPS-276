@@ -47,6 +47,7 @@ async function addContact(event) {
     try {
         const response = await fetch("controllers/addContact.php", {
             method: "POST",
+             credentials: "same-origin",
             headers: {
                 "Content-Type": "application/json"
             },

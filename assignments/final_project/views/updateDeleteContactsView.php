@@ -23,6 +23,7 @@ function init() {
           <th>First Name</th>
           <th>Last Name</th>
           <th>Address</th>
+          <th>city</th>
           <th>State</th>
           <th>Zip</th>
           <th>Phone</th>

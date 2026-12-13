@@ -48,6 +48,7 @@ $values = [
     'first_name' => trim($data['first_name'] ?? ''),
     'last_name' => trim($data['last_name'] ?? ''),
     'address' => trim($data['address'] ?? ''),
+    'city' => trim($data['city'] ?? ''),
     'state' => trim($data['state'] ?? ''),
     'zip_code' => trim($data['zip_code'] ?? ''),
     'phone' => trim($data['phone'] ?? ''),
@@ -67,6 +68,9 @@ if ($values['last_name'] === '' || !$validator->checkFormat($values['last_name']
 }
 if ($values['address'] === '' || !$validator->checkFormat($values['address'], 'address', 'You must enter a valid address.')) {
     $errors['address'] = 'You must enter a valid address.';
+}
+if ($values['city'] === '' || !$validator->checkFormat($values['city'], 'city', 'You must enter a valid city.')) {
+    $errors['city'] = 'You must enter a valid city.';
 }
 // "0" is the "Please Select a State" option in the HTML <select>.
 if ($values['state'] === '' || $values['state'] === '0') {
@@ -100,6 +104,7 @@ $bindings = [
     [':fname', $values['first_name'], 'str'],
     [':lname', $values['last_name'], 'str'],
     [':address', $values['address'], 'str'],
+    [':city', $values['city'], 'str'],
     [':state', $values['state'], 'str'],
     [':zip', $values['zip_code'], 'str'],
     [':phone', $values['phone'], 'str'],
@@ -126,6 +131,7 @@ if (is_array($newest) && count($newest) > 0) {
         'first_name' => $row['firstName'],
         'last_name' => $row['lastName'],
         'address' => $row['address'],
+        'city' => $row['city'],
         'state' => $row['state'],
         'zip_code' => $row['zip'],
         'phone' => $row['phone'],

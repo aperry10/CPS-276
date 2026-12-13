@@ -37,6 +37,7 @@ foreach ($rows as $row) {
         'first_name' => $row['firstName'],
         'last_name' => $row['lastName'],
         'address' => $row['address'],
+        'city' => $row['city'],
         'state' => $row['state'],
         'zip_code' => $row['zip'],
         'phone' => $row['phone'],
